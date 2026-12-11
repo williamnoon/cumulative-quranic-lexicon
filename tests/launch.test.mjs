@@ -16,3 +16,6 @@ test('companion routes user intent to bounded source-backed tools',()=>{for(cons
 
 import {READ_ONLY_TOOLS,validPublicPrompt,validateAgentTool} from '../lib/companion.mjs';
 test('agent tools are read-only, bounded and exclude account actions',()=>{assert.equal(chooseTool('show me roots'),'roots');assert.equal(chooseTool('verb forms'),'forms');assert.equal(chooseTool('tell me stories'),'stories');assert.equal(validateAgentTool({view:'claim'}),null);assert.deepEqual(validateAgentTool({view:'journey'}),{view:'journey'});assert.equal(validPublicPrompt('test@example.com'),false);assert.equal(validPublicPrompt('555 555 1234'),false);assert.ok(READ_ONLY_TOOLS.every(t=>!['claim','signin'].includes(t)))});
+
+import {validateInterest} from '../lib/interest.mjs';
+test('interest signup accepts email and phone without account or quiz',()=>{assert.deepEqual(validateInterest({email:' Learner@Example.com ',phone:'+1 202 555 0100'}),{email:'learner@example.com',phone:'+1 202 555 0100'});assert.equal(validateInterest({email:'invalid',phone:'+1 202 555 0100'}),null);assert.equal(validateInterest({email:'a@example.com',phone:'bad'}),null);assert.equal(validateInterest({email:'a@example.com',phone:'+1 202 555 0100',website:'spam'}),null)});
