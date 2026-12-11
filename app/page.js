@@ -11,16 +11,37 @@ export default function Home(){
  async function submit(e){e.preventDefault();if(status==='sending')return;setStatus('sending');setError('');
   try{const r=await fetch('/api/interest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,phone,website})});const data=await r.json();if(!r.ok||!data.ok)throw new Error(data.error||'Please try again.');setStatus('saved')}catch(e){setStatus('');setError(e.message||'Please try again.')}
  }
- return <div className="interest"><header className="interest-header"><a href="/" className="interest-brand">learn<span>every</span>word<span className="interest-dot">.</span></a><span className="interest-invite">Your Qur’anic companion</span></header>
- <main className="interest-main"><section className="interest-intro"><div className="interest-calligraphy"><Arabic>اقْرَأْ</Arabic><svg viewBox="0 0 140 132" aria-hidden="true"><path d="M12 127V65Q12 32 70 5Q128 32 128 65V127Z M22 127V68Q22 39 70 17Q118 39 118 68V127Z" fill="none" stroke="currentColor" strokeWidth="1"/></svg></div><h1>Understand what you recite in prayer.</h1><p className="interest-lead">Learn the words of the Qur’an, one surah at a time. For you, your family and your children.</p>
- <div className="interest-offer"><span className="interest-free">FREE</span><div><b>Juz ʿAmma</b><small>37 surahs · 564 āyāt</small></div><Arabic>جزء عمّ</Arabic></div>
- <div className="interest-stats"><div><strong>839</strong><span>Words</span></div><div><strong>529</strong><span>Roots</span></div><div><strong>263</strong><span>Verbs</span></div></div>
+ return <div className="interest">
+ <header className="interest-header"><a href="/" className="interest-brand">Learn Every Word</a></header>
+ <main className="interest-main">
+ <section className="interest-intro">
+ <h1>Want to learn every word of the Qur’an?</h1>
+ <p className="interest-chance">Here’s your chance.</p>
+ <div className="interest-offer"><span>Start with Juz ʿAmma.</span><strong>Free.</strong></div>
+ <p className="interest-lead">For you, your family and your children.</p>
+ <div className="interest-stats" aria-label="What you will study in Juz Amma"><div><strong>839</strong><span>Words</span></div><div><strong>529</strong><span>Roots</span></div><div><strong>263</strong><span>Verbs</span></div></div>
+ <p className="interest-detail">37 surahs · 564 āyāt</p>
  </section>
- <section className="interest-signup" aria-labelledby="signup-title"><div className="interest-card">{status==='saved'?<div className="interest-confirm" role="status"><span className="interest-check" aria-hidden="true">✓</span><h2 id="signup-title">You’re on the list.</h2><p>Thank you for your interest in Learn Every Word. We’ll be in touch when it’s ready.</p></div>:<><h2 id="signup-title">Sign up for interest</h2><p>Leave your email and phone number. We’ll contact you when Learn Every Word is ready.</p><form onSubmit={submit}><label htmlFor="interest-email">Email address</label><input id="interest-email" required type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/><label htmlFor="interest-phone">Phone number</label><input id="interest-phone" required type="tel" autoComplete="tel" placeholder="+1 555 123 4567" maxLength={24} value={phone} onChange={e=>setPhone(e.target.value)}/><div className="interest-honeypot" aria-hidden="true"><label htmlFor="interest-website">Website</label><input id="interest-website" tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></div>{error&&<p className="interest-error" role="alert">{error}</p>}<button className="interest-primary" type="submit" disabled={status==='sending'}>{status==='sending'?'Signing up…':'Sign up'} <span aria-hidden="true">→</span></button><p className="interest-note">No payment or account needed. We’ll use your details to follow up about Learn Every Word. Parents can sign up for their children.</p></form></>}</div>
- <div className="interest-demo"><div className="interest-demo-title"><div><span>SEE HOW IT WORKS</span><h2>Every surah builds on the last.</h2></div><button type="button" className="interest-play" onClick={()=>{if(playing)setPlaying(false);else{if(day===37)setDay(1);setPlaying(true)}}}>{playing?'Pause':day===37?'Replay':'Play'}</button></div>
- <div className="interest-demo-heading"><b>{d.en}</b><Arabic>{d.ar}</Arabic><span>{day}/37</span></div>
+ <section className="interest-signup" aria-labelledby="signup-title">
+ <div className="interest-card">{status==='saved'?<div className="interest-confirm" role="status"><span className="interest-check" aria-hidden="true">✓</span><h2 id="signup-title">You’re on the list.</h2><p>We’ll be in touch when Learn Every Word is ready.</p></div>:<>
+ <h2 id="signup-title">Sign up</h2><p>Leave your details and we’ll be in touch when it’s ready.</p>
+ <form onSubmit={submit}>
+ <div className="interest-field"><label htmlFor="interest-email">Email address</label><input id="interest-email" required type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></div>
+ <div className="interest-field"><label htmlFor="interest-phone">Phone number</label><input id="interest-phone" required type="tel" autoComplete="tel" placeholder="+1 555 123 4567" maxLength={24} value={phone} onChange={e=>setPhone(e.target.value)}/></div>
+ <div className="interest-honeypot" aria-hidden="true"><label htmlFor="interest-website">Website</label><input id="interest-website" tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></div>
+ {error&&<p className="interest-error" role="alert">{error}</p>}
+ <button className="interest-primary" type="submit" disabled={status==='sending'}>{status==='sending'?'Signing up…':'Sign up'}</button>
+ <p className="interest-note">No payment or account needed. Parents can sign up for their children.</p>
+ </form></>}</div>
+ </section>
+ <section className="interest-demo" aria-label="Learning demonstration">
+ <div className="interest-demo-title"><h2>Every surah builds on the last.</h2><button type="button" className="interest-play" onClick={()=>{if(playing)setPlaying(false);else{if(day===37)setDay(1);setPlaying(true)}}}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">{playing?<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>:<path d="M8 5v14l11-7z"/>}</svg>{playing?'Pause':day===37?'Replay':'Play'}</button></div>
+ <div className="interest-demo-heading"><b>{d.en}</b><Arabic>{d.ar}</Arabic><span>{day} of 37</span></div>
  <div className="interest-bars" aria-label="Choose a surah">{JUZ_AMMA.map(x=><button type="button" key={x.n} className={(x.day<=day?'filled ':'')+(x.day===day?'current':'')} style={{height:(13+87*Math.sqrt(x.words/839))+'%'}} onClick={()=>jump(x.day)} aria-label={x.en} aria-pressed={x.day===day}/>)}</div>
- <input aria-label="Choose a surah" type="range" min="1" max="37" value={day} onChange={e=>jump(Number(e.target.value))}/><div className="interest-range-labels"><span>An-Nas</span><span>An-Naba</span></div>
- <div className="interest-demo-stats"><div><strong>{d.words}</strong><span>Words</span></div><div><strong>{d.roots}</strong><span>Roots</span></div><div><strong>{d.verbs}</strong><span>Verbs</span></div></div></div></section></main>
- <footer className="interest-footer"><span>Learn Every Word</span><span>Start with Juz ʿAmma. Build from there.</span></footer></div>
+ <input aria-label="Choose a surah" type="range" min="1" max="37" value={day} onChange={e=>jump(Number(e.target.value))}/>
+ <div className="interest-range-labels"><span>An-Nas</span><span>An-Naba</span></div>
+ <div className="interest-demo-stats"><div><strong>{d.words}</strong><span>Words</span></div><div><strong>{d.roots}</strong><span>Roots</span></div><div><strong>{d.verbs}</strong><span>Verbs</span></div></div>
+ </section>
+ </main>
+ </div>
 }
