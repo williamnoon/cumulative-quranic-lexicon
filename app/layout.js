@@ -1,3 +1,3 @@
 import './site.css';
-export const metadata={title:"Learn Every Word | Free Qur'an vocabulary study",description:"Begin with Surah An-Nas. Learn the vocabulary, recognize roots and understand the words you recite. Free registration."};
+export const metadata={title:"Learn Every Word | Your Qur’anic companion",description:"Understand what you recite in prayer. Begin with An-Nas and build your Qur’anic vocabulary one surah at a time."};
 export default function Layout({children}){return <html lang="en"><body>{children}</body></html>}
