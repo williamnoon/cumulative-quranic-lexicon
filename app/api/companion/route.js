@@ -10,7 +10,7 @@ export async function POST(req){
   const raw=await req.text();if(raw.length>1500)return reply({view:'help'},400);
   const input=JSON.parse(raw);if(!validPublicPrompt(input.message))return reply({view:'help'},400);
   const direct=chooseTool(input.message);if(direct)return reply({view:direct,mode:'direct'});
-  const token=process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN;
+  const token=process.env.AI_GATEWAY_API_KEY||req.headers.get('x-vercel-oidc-token')||process.env.VERCEL_OIDC_TOKEN;
   if(!token)return reply({view:'help',mode:'unavailable'});
   // Durable global maximum: 100 small, single-call classification requests per UTC day.
   // No user details, email, phone, conversation history or account operations are sent.
