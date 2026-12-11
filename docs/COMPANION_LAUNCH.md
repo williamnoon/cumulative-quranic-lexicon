@@ -1,0 +1,8 @@
+# CURRENT public campaign companion — NET-213 / NET-214 / NET-215
+
+Public landing is a single guided conversational experience, not a marketing scroll or screenshot gallery. It offers real component tools: free claim, email/phone registration, cumulative 37-surah animation, corpus coverage, word/meaning/root, compare, and graded An-Nas practice. The bounded intent router is deterministic and does not claim to be a general-purpose LLM tutor. Existing authenticated workbook is unchanged. No Stripe/donation/sponsor collection.
+
+Coverage source: original QAC v0.4 pinned SHA in data/generated/cumulative-vocabulary.json; counts from surahs 78–114. 839 canonical lemma-bearing items, 529 roots, 263 POS:V distinct STEM lemmas, 8 explicitly tagged derived forms, 446 POS:N distinct STEM lemmas, 13 POS:PN distinct STEM lemmas, 78 POS:ADJ distinct STEM lemmas, 535 PRON-tagged segments (not distinct pronoun lemmas), 564 unique surah:ayah positions. POS groups may overlap; don't sum them. 11 semantic comparison sets, six workbook exercise types, four meaning-first drill modes from unchanged index.html. No exhaustive synonym/antonym or story count is established. No guarantee of verse comprehension or mastery. 
+Early verified registration can persist an empty drill answer array; completed graded answers can update the existing profile. Existing records are not overwritten by empty attempts. Phone collected, not SMS verified. 
+Design references: Duolingo's learning-by-doing and progress patterns (https://blog.duolingo.com/duolingo-teaching-method/; https://mobbin.com/explore/flows/0acc27c7-4e01-481c-83b2-99f8d741bef1). 
+Future: actual resident agent, tool schema, learner mastery and sponsored entitlement logic tracked separately in NET-214/215. 
